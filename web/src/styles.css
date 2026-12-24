@@ -1,0 +1,119 @@
+:root {
+  --brand: #FFCE1B; /* changes per foundation */
+  --on-brand: #0E2A21;
+  --ink: #0E2A21;
+  --leaf: #1B7F47;
+  --red: #B93421;
+  --nav-on: #FFCE1B; --nav-off: #FFFFFF; /* the bar of the phone app */
+  --mist: #E3EBE6;
+  --line: #DCE5E0;
+  --side: clamp(20px, 3.4vw, 48px);
+  --font: 'Inter Variable', sans-serif;
+  --urdu: 'Noto Nastaliq Urdu Variable', serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--font); font-size: 19px; line-height: 29px; }
+h1, h2, h3, p { margin: 0; }
+.page h1 { font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+a { color: var(--ink); }
+a:hover { color: var(--leaf); }
+button, input { font-family: inherit; color: var(--ink); }
+button { cursor: pointer; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #0B63CE; outline-offset: 3px; }
+.n { font-variant-numeric: tabular-nums; }
+/* From the design */
+.sn::-webkit-scrollbar{display:none}.sn{scrollbar-width:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}}
+@keyframes drop{0%{transform:translateY(-420px) rotate(-14deg)}62%{transform:translateY(0) scale(1.08,.86)}80%{transform:translateY(-14px) scale(.97,1.03)}}
+@keyframes flash{0%{opacity:1}}
+@keyframes grow{from{clip-path:circle(3% at 50% 46%)}}
+@keyframes sweep{0%{top:6%}50%{top:90%}100%{top:6%}}
+@keyframes fly{from{left:0;top:0;width:390px;height:844px;border-radius:0}}
+@keyframes drain{from{width:100%}to{width:0}}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.5);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+.up{animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}
+.hh{top:112px}@media (max-width:700px){.hh{top:186px}}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;text-align:left;font-size:18px;line-height:25px}
+.t th,.t td{padding:17px 18px 14px 0;border-bottom:1px solid #DCE5E0;vertical-align:top;font-weight:400}
+.t th[scope=row]{font-weight:700}.t thead th,.t thead td{font-weight:700;font-size:21px;border-bottom:3px solid #0E2A21}
+.t tfoot th,.t tfoot td{font-weight:700;border-bottom:0;border-top:3px solid #0E2A21}
+.yr{-webkit-appearance:none;appearance:none;width:100%;height:60px;margin:0;background:transparent;cursor:grab}
+.yr::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:rgba(255,255,255,.35)}
+.yr::-moz-range-track{height:10px;border-radius:5px;background:rgba(255,255,255,.35)}
+.yr::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17px;border-radius:22px;border:0;background:var(--brand);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.yr::-moz-range-thumb{width:44px;height:44px;border-radius:22px;border:0;background:var(--brand)}
+/* On a narrow screen the join card comes before the details, not on top of them. */
+@media (max-width: 1108px) { .join-card { order: -1; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.page { min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; background: var(--ink); color: #fff; }
+.page main { flex: 1; padding: 24px var(--side) 72px; }
+.page h1 { font-size: clamp(48px, 7vw, 104px); line-height: .9; }
+.page main a { color: inherit; }
+
+.site-header, .desk-header { position: relative; z-index: 5; padding: 22px var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; color: #fff; font-size: 18px; font-weight: 600; }
+.site-header a, .desk-header a { color: #fff; padding: 10px 0; text-decoration: none; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.site-header a.active, .desk-header a.active { text-decoration-line: underline; }
+.site-header .logo { flex: 1; min-width: 200px; padding: 0; display: flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 700; letter-spacing: -0.025em; text-decoration: none; }
+.site-header.light a { color: var(--ink); }
+.desk-header { padding: 14px var(--side); gap: 2px 30px; background: var(--ink); }
+.desk-header a { padding: 12px 0; text-decoration-color: var(--brand); text-decoration-thickness: 4px; text-underline-offset: 10px; }
+.desk-header .logo { flex: 1; min-width: 250px; display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+
+.site-footer { padding: 30px var(--side) 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; border-top: 1px solid #2C4C40; font-size: 17px; }
+.site-footer a { color: #fff; }
+.site-footer span { flex: 1; min-width: 220px; font-weight: 700; }
+.site-footer.light { border-color: var(--line); }
+.site-footer.light a { color: var(--ink); }
+
+/* The phone and the board on Your brand, a little smaller on a phone */
+@media (max-width: 720px) { .preview { zoom: .68; } }
+@media (max-width: 500px) { .preview { zoom: .52; } .phone { zoom: .8; } }
+.before-after { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.before-after:focus-visible ~ .handle span { outline: 3px solid #0B63CE; outline-offset: 3px; }
+
+.lead { max-width: 620px; margin-top: 22px; }
+
+/* Save as PDF prints the report and nothing around it */
+@media print { .no-print, .desk-header { display: none !important; } .print { padding: 0 !important; } .print article { border-radius: 0 !important; } tfoot { display: table-row-group; } tr, section { break-inside: avoid; } body { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+@media (max-width: 700px) { .site-header { gap: 0 18px; font-size: 16px; } .site-header .logo { min-width: 180px; } .site-header .more { display: none; } }
+
+/* The dashboard: a menu on the left, white panels on grey */
+.panel { min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.panel h2 { font-size: 21px; line-height: 26px; letter-spacing: -0.015em; }
+.panel .t { font-size: 17px; line-height: 23px; }
+.panel .t th, .panel .t td { padding: 13px 16px 10px 0; vertical-align: middle; }
+.panel .t thead th, .panel .t thead td, .panel .t thead button { font-size: 16px !important; color: #3C5349; border-bottom-width: 1px; }
+.panel .t tbody tr:last-child > * { border-bottom: 0; }
+.desk-header .who { font-size: 16px; font-weight: 600; }
+.desk-header .who button { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font-size: 16px; text-decoration: underline; }
+.desk-header svg { flex: none; }
+.desk-header a { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 999px) { .desk-header a svg { display: none; } .desk-header .who { display: flex; gap: 14px; align-items: center; } }
+@media screen and (min-width: 1000px) {
+  .desk-header { position: fixed; inset: 0 auto 0 0; width: 236px; padding: 26px 14px 20px; flex-flow: column nowrap; align-items: stretch; gap: 4px; overflow-y: auto; }
+  .desk-header .logo { flex: none; min-width: 0; margin: 0 10px 22px; line-height: 25px; }
+  .desk-header a { min-height: 48px; padding: 0 14px; border-radius: 8px; }
+  .desk-header a:hover { background: #1C3C31; color: #fff; }
+  .desk-header a.active { background: var(--brand); color: var(--on-brand); text-decoration: none; }
+  .desk-header .who { margin-top: auto; padding: 16px 14px 0; border-top: 1px solid #2C4C40; }
+  .desk-header ~ main { margin-left: 236px; }
+}
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.kpis b { display: block; margin: 8px 0 4px; font-size: 38px; line-height: 40px; letter-spacing: -0.035em; }
+.kpis span { font-size: 16px; line-height: 21px; color: #3C5349; }
+.desk-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+@media (max-width: 1150px) { .desk-grid { grid-template-columns: minmax(0, 1fr); } }
+.chart { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); height: 260px; margin: 22px 0 0 44px; }
+.chart .line { position: absolute; left: 0; right: 0; border-top: 1px solid #E3EBE6; }
+.chart .line span { position: absolute; right: 100%; top: -10px; padding-right: 10px; font-size: 14px; line-height: 20px; color: #3C5349; }
+.chart button { position: relative; padding: 0; border: 0; background: none; cursor: default; }
+.chart i { position: absolute; left: 22%; right: 22%; bottom: 0; border-radius: 4px 4px 0 0; background: #1B7F47; }
+.chart button:hover i, .chart button:focus-visible i { background: #0F5A31; }
+.chart em { position: absolute; left: 0; right: 0; top: 100%; padding-top: 8px; font-size: 14px; line-height: 20px; font-style: normal; color: #3C5349; }
+.chart small { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); display: none; padding: 7px 11px 4px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.chart button:hover small, .chart button:focus-visible small { display: block; }
+.meter { display: block; width: 100%; height: 8px; border-radius: 4px; background: #E3EBE6; overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 4px; background: #1B7F47; }

@@ -1,0 +1,44 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const dir = mkdtempSync(join(tmpdir(), 'saaf-tree-'));
+process.env.DATA_DIR = dir; process.env.DEMO = 'on';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+const { createApp } = await import('../src/app.js');
+const { openDb } = await import('../src/db.js');
+const { seed } = await import('../src/seed.js');
+
+test('a tree is alive or dead only by a photo from the person who looks after it', async t => {
+  const now = Date.parse('2026-12-25T10:00:00+05:00'), db = openDb(':memory:'); seed(db);
+  const server = createApp(db, { webDist: '/nowhere', now: () => now }).listen(0);
+  t.after(() => { server.closeAllConnections(); server.close(); db.close(); rmSync(dir, { recursive: true }); });
+  await new Promise(r => server.once('listening', r));
+  const base = `http://127.0.0.1:${server.address().port}/api`, jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  const login = async email => {
+    const r = await fetch(`${base}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: 'saafsaath' }) });
+    const cookie = r.headers.get('set-cookie').split(';')[0];
+    return (path, body) => fetch(base + path, { method: body ? 'POST' : 'GET', headers: { cookie, ...(body && { 'Content-Type': 'image/jpeg' }) }, body });
+  };
+  const ayesha = await login('ayesha.siddiqui@example.com'), hira = await login('hira.saleem@example.com'), sana = await login('sana.mirza@example.com');
+  const { due } = await (await ayesha('/my')).json(), { tag, day } = due[0], url = `/trees/${tag}`;
+  assert.equal(day, 90);
+  assert.equal((await fetch(`${base}${url}/check?state=alive`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: jpeg })).status, 401);
+  assert.equal((await hira(`${url}/check?state=dead`, jpeg)).status, 403);
+  assert.equal((await ayesha(`${url}/check?state=great`, jpeg)).status, 400);
+  assert.equal((await ayesha(`${url}/check?state=alive`, Buffer.from('not a photo'))).status, 400);
+  const stateOf = async () => (await (await sana('/desk/trees')).json()).trees.find(x => x.tag === tag);
+  assert.equal((await stateOf()).state, 'late');
+  assert.equal((await ayesha(`${url}/check?state=alive`, jpeg)).status, 200);
+  assert.deepEqual([(await stateOf()).state, (await stateOf()).photo], ['alive', true]);
+  assert.equal(db.get("SELECT amount FROM points WHERE reason = 'tree' AND ref LIKE ?", 'tree:%:90').amount, 100);
+  assert.equal((await ayesha(`${url}/check?state=alive`, jpeg)).status, 409);
+  assert.deepEqual([(await sana(`${url}/photo`)).status, (await hira(`${url}/photo`)).status], [200, 404]);
+  assert.equal((await (await hira(url)).json()).care, null);
+  assert.equal((await ayesha(`${url}/check?state=dead`, jpeg)).status, 200);
+  assert.equal((await stateOf()).state, 'died');
+  assert.equal((await ayesha(`${url}/check?state=alive`, jpeg)).status, 409);
+  assert.ok((await (await sana('/my')).json()).news.some(m => m.text.includes(`${tag}`) && m.text.includes('died')));
+  const today = await (await sana('/desk/today')).json();
+  assert.deepEqual([today.stats.came, today.stats.cleanups, today.stats.died], [640, 10, 10]);
+});

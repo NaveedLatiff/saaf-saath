@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>After photo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,p{margin:0}
+.n{font-variant-numeric:tabular-nums}
+button,input{font-family:inherit;color:#0E2A21}
+button{cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:#0E2A21}a:hover{color:#1B7F47}
+:focus-visible{outline:3px solid #0B63CE;outline-offset:3px}
+.sn::-webkit-scrollbar{display:none}.sn{scrollbar-width:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}}
+@keyframes drop{0%{transform:translateY(-420px) rotate(-14deg)}62%{transform:translateY(0) scale(1.08,.86)}80%{transform:translateY(-14px) scale(.97,1.03)}}
+@keyframes flash{0%{opacity:1}}
+@keyframes grow{from{clip-path:circle(3% at 50% 46%)}}
+@keyframes sweep{0%{top:6%}50%{top:90%}100%{top:6%}}
+@keyframes fly{from{left:0;top:0;width:390px;height:844px;border-radius:0}}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.5);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+.up{animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}
+.hh{top:112px}@media (max-width:700px){.hh{top:186px}}@media (max-width:480px){.ph{zoom:.78}}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;text-align:left;font-size:18px;line-height:25px}
+.t th,.t td{padding:17px 18px 14px 0;border-bottom:1px solid #DCE5E0;vertical-align:top;font-weight:400}
+.t th[scope=row]{font-weight:700}.t thead th{font-weight:700;font-size:21px;border-bottom:3px solid #0E2A21}
+.t tfoot th,.t tfoot td{font-weight:700;border-bottom:0;border-top:3px solid #0E2A21}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.yr{-webkit-appearance:none;appearance:none;width:100%;height:60px;margin:0;background:transparent;cursor:grab}
+.yr::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:rgba(255,255,255,.35)}
+.yr::-moz-range-track{height:10px;border-radius:5px;background:rgba(255,255,255,.35)}
+.yr::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17px;border-radius:22px;border:0;background:#FFCE1B;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.yr::-moz-range-thumb{width:44px;height:44px;border-radius:22px;border:0;background:#FFCE1B}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden"><dc-import name="SaafApp" start="after" hint-size="390px,844px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

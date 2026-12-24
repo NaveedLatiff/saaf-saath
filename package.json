@@ -1,0 +1,23 @@
+{
+  "name": "saaf-saath",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c yellow,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "demo": "npm run build && npm run demo -w server",
+    "seed": "npm run seed -w server --",
+    "test": "npm test -w server",
+    "build": "npm run build -w web",
+    "start": "npm start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

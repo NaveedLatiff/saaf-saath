@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trees</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,p{margin:0}
+.n{font-variant-numeric:tabular-nums}
+button,input{font-family:inherit;color:#0E2A21}
+button{cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:#0E2A21}a:hover{color:#1B7F47}
+:focus-visible{outline:3px solid #0B63CE;outline-offset:3px}
+.sn::-webkit-scrollbar{display:none}.sn{scrollbar-width:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}}
+@keyframes drop{0%{transform:translateY(-420px) rotate(-14deg)}62%{transform:translateY(0) scale(1.08,.86)}80%{transform:translateY(-14px) scale(.97,1.03)}}
+@keyframes flash{0%{opacity:1}}
+@keyframes grow{from{clip-path:circle(3% at 50% 46%)}}
+@keyframes sweep{0%{top:6%}50%{top:90%}100%{top:6%}}
+@keyframes fly{from{left:0;top:0;width:390px;height:844px;border-radius:0}}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.5);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+.up{animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}
+.hh{top:112px}@media (max-width:700px){.hh{top:186px}}@media (max-width:480px){.ph{zoom:.78}}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;text-align:left;font-size:18px;line-height:25px}
+.t th,.t td{padding:17px 18px 14px 0;border-bottom:1px solid #DCE5E0;vertical-align:top;font-weight:400}
+.t th[scope=row]{font-weight:700}.t thead th{font-weight:700;font-size:21px;border-bottom:3px solid #0E2A21}
+.t tfoot th,.t tfoot td{font-weight:700;border-bottom:0;border-top:3px solid #0E2A21}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.yr{-webkit-appearance:none;appearance:none;width:100%;height:60px;margin:0;background:transparent;cursor:grab}
+.yr::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:rgba(255,255,255,.35)}
+.yr::-moz-range-track{height:10px;border-radius:5px;background:rgba(255,255,255,.35)}
+.yr::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17px;border-radius:22px;border:0;background:#FFCE1B;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.yr::-moz-range-thumb{width:44px;height:44px;border-radius:22px;border:0;background:#FFCE1B}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; line-height: 29px; overflow-x: clip; background: #FFFFFF; color: #0E2A21; "><header style="background: #0E2A21; color: #FFFFFF; padding-left: clamp(20px, 3.400vw, 48px); padding-right: clamp(20px, 3.400vw, 48px); padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 30px; font-size: 18px; font-weight: 600"><span style="flex: 1; min-width: 250px; display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 700; letter-spacing: -0.03em"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none; display: block"><path d="M4 21C4 10 13 4 28 4c0 15-7 24-17 24-4.500 0-7-2.700-7-7z" fill="#FFCE1B"/><path d="M3 30C8 21 14 15 21 11" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Roshan Karachi Trust</span><a href="DeskToday.dc.html" style="padding: 12px 0; color: #FFFFFF; text-decoration: none; text-decoration-color: #FFCE1B; text-decoration-thickness: 4px; text-underline-offset: 10px">Today</a><a href="DeskEvents.dc.html" style="padding: 12px 0; color: #FFFFFF; text-decoration: none; text-decoration-color: #FFCE1B; text-decoration-thickness: 4px; text-underline-offset: 10px">Events</a><a href="DeskPeople.dc.html" style="padding: 12px 0; color: #FFFFFF; text-decoration: none; text-decoration-color: #FFCE1B; text-decoration-thickness: 4px; text-underline-offset: 10px">People</a><a href="DeskTrees.dc.html" style="padding: 12px 0; color: #FFFFFF; text-decoration: underline; text-decoration-color: #FFCE1B; text-decoration-thickness: 4px; text-underline-offset: 10px">Trees</a><a href="DeskReport.dc.html" style="padding: 12px 0; color: #FFFFFF; text-decoration: none; text-decoration-color: #FFCE1B; text-decoration-thickness: 4px; text-underline-offset: 10px">Report</a><a href="DeskBrand.dc.html" style="padding: 12px 0; color: #FFFFFF; text-decoration: none; text-decoration-color: #FFCE1B; text-decoration-thickness: 4px; text-underline-offset: 10px">Your brand</a></header><main style="padding-left: clamp(20px, 3.400vw, 48px); padding-right: clamp(20px, 3.400vw, 48px); padding-top: 44px; padding-bottom: 60px; display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: flex-start"><section style="flex: 999 1 640px; min-width: 0"><h1 style="font-size: clamp(46px, 6vw, 88px); line-height: .94; font-weight: 700; letter-spacing: -0.055em; text-wrap: balance">96 of 120 are alive</h1><div class="n" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 24px"><sc-for list="{{fs}}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{f.go}}" aria-pressed="{{f.on}}" style="min-height: 50px; padding: 3px 20px 0; border: 0; border-radius: 17px; background: {{f.bg}}; font-size: 18px; font-weight: 700">{{f.t}}</button></sc-for></div><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px"><sc-for list="{{ts}}" as="t" hint-placeholder-count="120"><button type="button" onClick="{{t.go}}" aria-label="{{t.l}}" style="aspect-ratio: 1; padding: 5px; border: 0; border-radius: 14px; background: {{t.bg}}; opacity: {{t.o}}; transition: opacity .25s"><svg viewBox="0 0 40 40" aria-hidden="true" style="width: 100%; height: 100%; display: block; transform: rotate({{t.r}})"><path d="M20 37C7 29 6 14 20 3c14 11 13 26 0 34z" fill="{{t.f}}" stroke="{{t.k}}" stroke-width="3"></path><path d="M20 37V13" stroke="{{t.v}}" stroke-width="2.600" stroke-linecap="round"></path></svg></button></sc-for></div><p style="margin-top: 20px; font-size: 17px; line-height: 25px">Each leaf is one tree, in the order they were planted. Hollow means the photo is late. Fallen means it died, and we keep it in the count.</p></section>
+<aside style="flex: 1 1 380px; min-width: 0; border-radius: 34px; overflow: hidden; background: #0E2A21; color: #FFFFFF"><div style="position: relative; height: 440px"><img src="../img/s2.webp" alt="The tree, alive" draggable="false" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; position: absolute; left: 0; top: 0; right: 0; bottom: 0; "><div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: {{dead}}; transition: opacity .4s"><img src="../img/d2.webp" alt="The tree, dead" draggable="false" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; "></div></div><div style="padding: 24px 26px 26px"><h2 class="n" style="font-size: 42px; line-height: 42px; font-weight: 700; letter-spacing: -0.055em; text-wrap: balance">Tree {{no}}</h2><p style="margin: 12px 0 20px; font-size: 19px; line-height: 28px">{{txt}}</p><sc-if value="{{ok}}" hint-placeholder-val="{{ true }}"><a href="WebTree.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 3px 30px 0; border-radius: 20px; background: #FFCE1B; color: #0E2A21; font-size: 21px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; width: 100%">See its page</a></sc-if><sc-if value="{{late}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{act}}" style="min-height: 60px; padding: 3px 26px 0; border: 0; border-radius: 20px; background: #FFCE1B; color: #0E2A21; font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.02em; width: 100%">{{bt}}</button></sc-if></div></aside></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1040}}'>
+const CR = ['Nazimabad Girls College', 'Lane 6 shopkeepers', 'Jamia Masjid Noor', 'Korangi Tech', 'Gulshan Campus', 'City Pharmacy'], NM = ['Ayesha', 'Hamza', 'Sana', 'Faraz', 'Noor', 'Owais', 'Rabia', 'Hira', 'Kashif', 'Sidra'], ST = Array.from({ length: 120 }, (_, i) => [7, 19, 23, 38, 44, 57, 63, 71, 90].includes(i) ? 2 : (i > 84 && i < 118 && i % 2 === 0 && i !== 90) ? 1 : 0), PL = ['Nazimabad', 'Bahadurabad, Lane 6', 'Korangi No. 5', 'Gulshan Block 7'];
+class Component extends DCLogic { constructor(p) { super(p); this.state = { f: -1, k: 118, m: {} }; } renderVals() { const S = this.state, n = [0, 1, 2].map(s => ST.filter(x => x === s).length), k = S.k, s = ST[k], w = NM[(k + 2) % 10], q = CR[(k + 2) % 6], F = ['#1B7F47', '#FFFFFF', '#B08D6A'], K = ['#1B7F47', '#8A5A00', '#7A5A3C'], V = ['#CFE8D7', '#8A5A00', '#F3E9DE'];
+    return { fs: [[-1, 'All 120'], [0, n[0] + ' alive'], [1, n[1] + ' photo late'], [2, n[2] + ' died']].map(f => ({ t: f[1], on: S.f === f[0] ? 'true' : 'false', bg: S.f === f[0] ? '#FFCE1B' : '#E3EBE6', go: () => this.setState({ f: f[0] }) })), ts: ST.map((x, i) => ({ f: F[x], k: K[x], v: V[x], r: x === 2 ? '118deg' : ((i * 37) % 17 - 8) + 'deg', o: S.f < 0 || S.f === x ? 1 : .14, bg: i === k ? '#FFCE1B' : 'transparent', l: 'Tree ' + (294 + i) + ', ' + ['alive', 'photo late', 'died'][x], go: () => this.setState({ k: i }) })), dead: s === 2 ? 1 : 0, ok: s === 0, late: s > 0, no: String(294 + k).padStart(4, '0'), txt: [q + ' waters it. ' + w + ' sent the last photo on time and it is in leaf.', q + ' waters it. The day 90 photo from ' + w + ' is six days late.', 'It stood in ' + PL[k % 4] + '. ' + w + ' told us on day 90. The soil was too shallow there.'][s], bt: S.m[k] || ['See its page', 'Remind ' + w, 'Plant a new one here'][s], act: () => this.setState({ m: { ...S.m, [k]: ['Opened', w + ' has a reminder', 'Added to 3 January'][s] } }) }; } }
+</script>
+</body>
+</html>
